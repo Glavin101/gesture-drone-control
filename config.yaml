@@ -1,0 +1,51 @@
+# Gesture Drone Control - configuration
+# Each module reads its settings here. Keys are namespaced per module.
+
+camera:
+  device_index: 0
+  width: 640
+  height: 480
+  fps: 30
+
+hand_tracker:
+  static_image_mode: false
+  max_num_hands: 1
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+gesture_recognizer:
+  min_confidence: 0.6
+  # Per-gesture thresholds for rule-based fallback recognition.
+  thresholds:
+    open_palm: 0.7
+    closed_fist: 0.7
+    pinch: 0.7
+    point: 0.7
+
+control_mapper:
+  max_pitch: 0.5
+  max_roll: 0.5
+  max_yaw: 0.5
+  max_throttle: 0.5
+  deadzone: 0.05
+
+calibration:
+  enabled: true
+  model_path: "data/personal_model.onnx"
+  sample_dir: "data/samples"
+  epochs: 50
+  learning_rate: 0.01
+  # How many calibration samples trigger a retrain of the personal NN.
+  min_samples: 30
+
+drone:
+  backend: "px4"            # "px4" (MAVSDK) or "ros2"
+  connection: "udp://:14540"
+  ros2_package: "gesture_drone_control"
+  ros2_node: "gesture_drone_node"
+  ros2_topic: "/gesture_drone/cmd"
+  publish_rate_hz: 30.0
+
+app:
+  visualize: true
+  log_level: "INFO"
