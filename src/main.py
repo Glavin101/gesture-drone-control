@@ -1,4 +1,4 @@
-"""Gesture Drone Control — main application entry point.
+"""Gesture Drone Control - main application entry point.
 
 This module ties the independent pipeline modules together into a single
 real-time OpenCV loop:

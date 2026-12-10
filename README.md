@@ -8,16 +8,16 @@ autopilot over ROS 2 and the MAVSDK (PX4) offboard interface.
 
 ## Highlights
 
-- **Hands-only control** — pitch, roll, yaw, and throttle driven by hand
+- **Hands-only control** - pitch, roll, yaw, and throttle driven by hand
   position and gesture, no controller required.
-- **Real-time pipeline** — OpenCV captures, MediaPipe tracks 21 hand landmarks
+- **Real-time pipeline** - OpenCV captures, MediaPipe tracks 21 hand landmarks
   per frame, and commands are published at configurable rate.
-- **Personalized calibration** — a simple neural network learns your
+- **Personalized calibration** - a simple neural network learns your
   user-specific gesture-to-command mappings from guided calibration samples,
   so recognition becomes more accurate for *your* hand geometry over time.
-- **Dual backends** — send commands to the drone through a PX4/MAVSDK client or
+- **Dual backends** - send commands to the drone through a PX4/MAVSDK client or
   a ROS 2 node (`/gesture_drone/cmd` topic).
-- **Simulation mode** — run the full pipeline without hardware to test gesture
+- **Simulation mode** - run the full pipeline without hardware to test gesture
   recognition and mapping before you arm a real drone.
 
 ## How it works
@@ -61,7 +61,7 @@ flight controller).
 | ✋ Open palm     | Hover / hold                                  |
 | ✊ Closed fist   | Brake                                         |
 | 🤏 Pinch         | Throttle (tighter pinch = more power)         |
-| ☝️ Point         | Move — fingertip direction drives pitch/roll, hand height drives yaw |
+| ☝️ Point         | Move - fingertip direction drives pitch/roll, hand height drives yaw |
 
 All output axes are normalized to `[-1.0, 1.0]`, deadzone-filtered, and clamped
 to the configured maximums for safe, smooth control.
@@ -127,12 +127,11 @@ src/
     ros2_node.py                ROS 2 node (subscribes /gesture_drone/cmd)
     ros2/                       ROS 2 package (gesture_drone_control)
 tests/                          Unit tests per module
-spec/architecture.md            Module contracts
 ```
 
 ## Configuration
 
-Everything is tunable through `config.yaml` — camera settings, recognition
+Everything is tunable through `config.yaml` - camera settings, recognition
 thresholds, command limits and deadzone, calibration model/sample paths, the
 drone backend and connection string, and ROS 2 topic names. See the file for
 documented options.

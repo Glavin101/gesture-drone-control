@@ -1,7 +1,6 @@
 """Map a :class:`GestureResult` to a :class:`ControlCommand`.
 
-This module implements the ``feature/control-mapping`` contract described in
-``spec/architecture.md``. It is the middle step in the data pipeline:
+This module is the middle step in the data pipeline:
 
     HandFrame -> GestureResult -> **ControlCommand** -> DroneController
 
@@ -74,8 +73,8 @@ class ControlMapper:
     -----------------
     - ``THUMBS_UP``    : arm, ramp throttle to hover (~0.5), mode ``OFFBOARD``.
     - ``THUMBS_DOWN``  : disarm, throttle to 0 (land / disarm).
-    - ``OPEN_PALM``    : hover / hold — all axes 0, armed state preserved.
-    - ``CLOSED_FIST``  : brake — all axes 0, armed state preserved.
+    - ``OPEN_PALM``    : hover / hold (all axes 0, armed state preserved).
+    - ``CLOSED_FIST``  : brake (all axes 0, armed state preserved).
     - ``PINCH``        : engage throttle from pinch openness (closer = more).
     - ``POINT``        : directional movement from index-fingertip position
                          relative to the wrist, and yaw from hand height.
